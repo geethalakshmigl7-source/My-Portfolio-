@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Geetha Lakshmi | Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:#07111f;
+  color:white;
+  overflow-x:hidden;
+}
+
+/* BACKGROUND */
+
+body::before{
+  content:'';
+  position:fixed;
+  width:600px;
+  height:600px;
+  background:#00d9ff25;
+  border-radius:50%;
+  top:-200px;
+  right:-150px;
+  filter:blur(100px);
+  z-index:-1;
+}
+
+body::after{
+  content:'';
+  position:fixed;
+  width:500px;
+  height:500px;
+  background:#ff00d425;
+  border-radius:50%;
+  bottom:-200px;
+  left:-100px;
+  filter:blur(100px);
+  z-index:-1;
+}
+
+/* NAVBAR */
+
+header{
+  position:fixed;
+  width:100%;
+  top:0;
+  left:0;
+  z-index:1000;
+  background:rgba(0,0,0,0.4);
+  backdrop-filter:blur(10px);
+}
+
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 8%;
+}
+
+.logo{
+  font-size:28px;
+  font-weight:700;
+  color:#00d9ff;
+}
+
+.nav-links{
+  display:flex;
+  list-style:none;
+  gap:25px;
+}
+
+.nav-links a{
+  color:white;
+  text-decoration:none;
+  transition:0.3s;
+}
+
+.nav-links a:hover{
+  color:#00d9ff;
+}
+
+.menu-btn{
+  display:none;
+  font-size:30px;
+  cursor:pointer;
+}
+
+/* HERO */
+
+.hero{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:120px 20px;
+}
+
+.hero-content{
+  animation:fadeIn 1.5s ease;
+}
+
+.profile-img{
+  width:190px;
+  height:190px;
+  border-radius:50%;
+  object-fit:cover;
+  border:6px solid #00d9ff;
+  margin-bottom:25px;
+  box-shadow:0 0 30px #00d9ff70;
+  animation:float 3s ease-in-out infinite;
+}
+
+.hero h1{
+  font-size:55px;
+}
+
+.hero span{
+  color:#00d9ff;
+}
+
+.hero h3{
+  margin:15px 0;
+  font-size:26px;
+  color:#d1d5db;
+}
+
+.hero p{
+  max-width:750px;
+  margin:auto;
+  line-height:1.8;
+}
+
+.btn{
+  display:inline-block;
+  margin-top:25px;
+  padding:12px 28px;
+  border-radius:10px;
+  text-decoration:none;
+  background:#00d9ff;
+  color:black;
+  font-weight:600;
+  transition:0.4s;
+}
+
+.btn:hover{
+  transform:translateY(-5px);
+  box-shadow:0 0 20px #00d9ff;
+}
+
+/* SECTIONS */
+
+.section{
+  padding:100px 10%;
+}
+
+.section-title{
+  text-align:center;
+  font-size:42px;
+  margin-bottom:60px;
+  color:#00d9ff;
+}
+
+.card-container{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:30px;
+}
+
+.card{
+  background:rgba(255,255,255,0.05);
+  padding:30px;
+  border-radius:20px;
+  backdrop-filter:blur(12px);
+  transition:0.4s;
+  border:1px solid rgba(255,255,255,0.08);
+}
+
+.card:hover{
+  transform:translateY(-10px);
+  box-shadow:0 0 25px rgba(0,217,255,0.3);
+}
+
+.card h3{
+  color:#00d9ff;
+  margin-bottom:15px;
+}
+
+.card ul{
+  padding-left:18px;
+}
+
+.card li{
+  margin-bottom:10px;
+}
+
+/* CONTACT */
+
+.contact-box{
+  background:rgba(255,255,255,0.05);
+  padding:40px;
+  border-radius:20px;
+  text-align:center;
+}
+
+.contact-box p{
+  margin-bottom:15px;
+}
+
+.contact-box a{
+  color:#00d9ff;
+  text-decoration:none;
+}
+
+/* FOOTER */
+
+footer{
+  text-align:center;
+  padding:25px;
+  background:#020617;
+  margin-top:50px;
+}
+
+/* ANIMATION */
+
+.hidden{
+  opacity:0;
+  transform:translateY(40px);
+  transition:all 1s ease;
+}
+
+.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+@keyframes float{
+  0%{transform:translateY(0);}
+  50%{transform:translateY(-10px);}
+  100%{transform:translateY(0);}
+}
+
+@keyframes fadeIn{
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+  .menu-btn{
+    display:block;
+  }
+
+  .nav-links{
+    position:absolute;
+    top:80px;
+    right:-100%;
+    flex-direction:column;
+    background:#111827;
+    width:220px;
+    padding:20px;
+    transition:0.4s;
+    border-radius:10px;
+  }
+
+  .nav-links.active{
+    right:20px;
+  }
+
+  .hero h1{
+    font-size:38px;
+  }
+
+}
+
+  </style>
+
+</head>
+
+<body>
+
+<header>
+
+  <nav>
+
+    <div class="logo">GEETHA</div>
+
+    <ul class="nav-links">
+
+      <li><a href="#home">Home</a></li>
+
+      <li><a href="#about">About</a></li>
+
+      <li><a href="#skills">Skills</a></li>
+
+      <li><a href="#education">Education</a></li>
+
+      <li><a href="#internship">Internship</a></li>
+
+      <li><a href="#contact">Contact</a></li>
+
+    </ul>
+
+    <div class="menu-btn" id="menu-btn">☰</div>
+
+  </nav>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+  <div class="hero-content">
+
+    <img src="WhatsApp Image 2026-05-13 at 6.24.01 PM.jpeg" alt="Profile" class="profile-img">
+
+    <h1>Hi, I'm <span>Geetha Lakshmi</span></h1>
+
+    <h3>Full Stack Aspirant | BCA Student</h3>
+
+    <p>
+      Passionate about web development, programming, and creating modern digital experiences.
+      Seeking opportunities to grow as a Full Stack Developer through continuous learning and innovation.
+    </p>
+
+    <a href="#contact" class="btn">Contact Me</a>
+
+  </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="section hidden" id="about">
+
+  <h2 class="section-title">About Me</h2>
+
+  <div class="card">
+
+    <p>
+      Motivated BCA student seeking an opportunity to start my career as a Full Stack Developer in a reputable MNC.
+      Passionate about learning new technologies and improving programming skills through hands-on practice and independent project development.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- SKILLS -->
+
+<section class="section hidden" id="skills">
+
+  <h2 class="section-title">Technical Skills</h2>
+
+  <div class="card-container">
+
+    <div class="card">
+
+      <h3>Programming</h3>
+
+      <ul>
+
+        <li>Python</li>
+
+        <li>HTML5</li>
+
+        <li>CSS3</li>
+
+      </ul>
+
+    </div>
+
+    <div class="card">
+
+      <h3>Tools</h3>
+
+      <ul>
+
+        <li>Git</li>
+
+        <li>GitHub</li>
+
+        <li>VS Code</li>
+
+      </ul>
+
+    </div>
+
+    <div class="card">
+
+      <h3>Concepts</h3>
+
+      <ul>
+
+        <li>Web Development</li>
+
+        <li>Frontend Design</li>
+
+        <li>Logical Programming</li>
+
+      </ul>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- EDUCATION -->
+
+<section class="section hidden" id="education">
+
+  <h2 class="section-title">Education</h2>
+
+  <div class="card-container">
+
+    <div class="card">
+
+      <h3>BCA</h3>
+
+      <p>Theivanai Ammal College for Women, Villupuram</p>
+
+      <p>2025 – 2028</p>
+
+      <p>Current: 1st Year</p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- INTERNSHIP -->
+
+<section class="section hidden" id="internship">
+
+  <h2 class="section-title">Internship</h2>
+
+  <div class="card-container">
+
+    <div class="card">
+
+      <h3>Web Development Intern</h3>
+
+      <p><strong>Company:</strong> Cherri Technology, Pondicherry</p>
+
+      <p><strong>Duration:</strong> 15 Days</p>
+
+      <br>
+
+      <ul>
+
+        <li>Learned frontend web development fundamentals.</li>
+
+        <li>Worked with HTML, CSS, and JavaScript.</li>
+
+        <li>Built responsive website layouts.</li>
+
+        <li>Improved UI/UX design understanding.</li>
+
+        <li>Gained practical project experience.</li>
+
+      </ul>
+
+    </div>
+
+    <div class="card">
+
+      <h3>Internship Certificate</h3>
+
+      <p>
+        Add your internship certificate image here.
+      </p>
+
+      <br>
+
+      <img src="certificate.jpeg" alt="Certificate" style="width:100%; border-radius:12px;">
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- STRENGTHS -->
+
+<section class="section hidden">
+
+  <h2 class="section-title">Core Strengths</h2>
+
+  <div class="card-container">
+
+    <div class="card">
+
+      <h3>Self Motivation</h3>
+
+      <p>
+        Dedicated to independent learning and mastering new frameworks outside of the curriculum.
+      </p>
+
+    </div>
+
+    <div class="card">
+
+      <h3>Quick Learner</h3>
+
+      <p>
+        Able to rapidly grasp complex logic, syntax, and architectural patterns.
+      </p>
+
+    </div>
+
+    <div class="card">
+
+      <h3>Soft Skills</h3>
+
+      <ul>
+
+        <li>Problem Solving</li>
+
+        <li>Analytical Thinking</li>
+
+        <li>Communication</li>
+
+        <li>Team Collaboration</li>
+
+        <li>Adaptability</li>
+
+      </ul>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- PERSONAL DETAILS -->
+
+<section class="section hidden">
+
+  <h2 class="section-title">Personal Details</h2>
+
+  <div class="card">
+
+    <p><strong>Father's Name:</strong> Balan J</p>
+
+    <p><strong>Mother's Name:</strong> Lakshmi B</p>
+
+    <p><strong>Date of Birth:</strong> February 07, 2008</p>
+
+    <p><strong>Languages:</strong> Tamil, English</p>
+
+    <p><strong>Hobbies:</strong> Cooking, Resin Art</p>
+
+  </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="section hidden" id="contact">
+
+  <h2 class="section-title">Contact</h2>
+
+  <div class="contact-box">
+
+    <p>📍 47, Kannagi St, Arasu Uzhiyar Nagar, Villupuram, TN, India</p>
+
+    <p>📞 +91 8220164793</p>
+
+    <p>📧 geethalakshmigl7@gmail.com</p>
+
+    <p>
+      🌐 <a href="https://github.com/geethab-dev" target="_blank">GitHub</a>
+    </p>
+
+    <p>
+      🌐 <a href="https://linkedin.com/in/geetha-balan" target="_blank">LinkedIn</a>
+    </p>
+
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+  <p>© 2026 Geetha Lakshmi | Portfolio Website</p>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+const menuBtn = document.getElementById('menu-btn');
+
+const navLinks = document.querySelector('.nav-links');
+
+menuBtn.addEventListener('click', () => {
+
+  navLinks.classList.toggle('active');
+
+});
+
+const hiddenElements = document.querySelectorAll('.hidden');
+
+const observer = new IntersectionObserver((entries)=>{
+
+  entries.forEach((entry)=>{
+
+    if(entry.isIntersecting){
+
+      entry.target.classList.add('show');
+
+    }
+
+  });
+
+});
+
+hiddenElements.forEach((el)=>observer.observe(el));
+
+</script>
+
+</body>
+</html>
